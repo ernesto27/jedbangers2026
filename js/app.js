@@ -333,13 +333,19 @@
 
   consulta.addEventListener('input', dibujarBusqueda);
   consulta.addEventListener('focus', dibujarBusqueda);
+  consulta.addEventListener('click', () => {
+    if (resultados.hidden) dibujarBusqueda();
+  });
   $('formulario-busqueda').addEventListener('submit', (e) => {
     e.preventDefault();
     listaBusqueda.querySelector('button')?.click();
   });
-  buscador.addEventListener('focusout', (e) => {
-    if (!buscador.contains(e.relatedTarget)) resultados.hidden = true;
-  });
+  // En pantallas táctiles, el campo puede perder el foco antes de que llegue el clic.
+  const cerrarBusquedaDesdeFuera = (e) => {
+    if (!buscador.contains(e.target)) resultados.hidden = true;
+  };
+  document.addEventListener('pointerdown', cerrarBusquedaDesdeFuera);
+  document.addEventListener('focusin', cerrarBusquedaDesdeFuera);
   buscador.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !resultados.hidden) {
       e.preventDefault();
