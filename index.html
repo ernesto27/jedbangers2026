@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discos del año 2026 | Jedbangers</title>
+  <meta name="description" content="Los discos de 2026 elegidos por Jedbangers, mes a mes.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=Grenze:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <img src="img/logo.png" alt="Jedbangers" width="136" height="120">
+      <h1>Discos del año 2026</h1>
+    </div>
+    <search class="buscador" id="buscador" aria-label="Buscar discos" hidden>
+      <form id="formulario-busqueda">
+        <label for="consulta-discos">Buscar discos</label>
+        <input type="search" id="consulta-discos" placeholder="Artista o título" autocomplete="off" aria-controls="resultados-discos">
+      </form>
+      <div class="busqueda-panel" id="resultados-discos" hidden>
+        <p class="busqueda-estado" id="estado-busqueda" role="status"></p>
+        <ul class="busqueda-lista" id="lista-busqueda"></ul>
+      </div>
+    </search>
+    <div class="controles">
+      <span id="contador" aria-live="polite"></span>
+      <button type="button" class="flecha" id="anterior" aria-label="Disco anterior">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M20 11H3M10 4L3 11L10 18"/></svg>
+      </button>
+      <button type="button" class="flecha" id="siguiente" aria-label="Disco siguiente">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M2 11H19M12 4L19 11L12 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="meses" id="meses" aria-label="Meses">
+    <div class="meses-grilla" id="meses-grilla"></div>
+  </nav>
+
+  <main class="disco" id="ficha-disco" tabindex="-1" aria-labelledby="titulo">
+    <button type="button" class="caja-cd" id="caja-cd" aria-label="Ampliar portada" aria-haspopup="dialog" hidden>
+      <span class="cd-frente" id="cd-frente">
+        <img class="tapa" id="tapa" alt="" draggable="false">
+      </span>
+    </button>
+    <article class="ficha">
+      <h2 id="titulo"></h2>
+      <p class="banda" id="banda"></p>
+      <p class="descripcion" id="descripcion"></p>
+      <div id="bloque-canciones">
+        <h3>Canciones</h3>
+        <ol class="canciones" id="canciones"></ol>
+      </div>
+      <div class="enlaces">
+        <a class="boton boton-lleno" id="spotify" target="_blank" rel="noopener">Escuchar en Spotify</a>
+        <a class="boton" id="youtube" target="_blank" rel="noopener">Ver en YouTube</a>
+        <button type="button" class="boton escuchado" id="escuchado" aria-label="Marcar disco como escuchado" aria-pressed="false" hidden>Marcar como escuchado</button>
+        <a class="spotify-web" id="spotify-web" target="_blank" rel="noopener" hidden>Abrir Spotify en el navegador</a>
+      </div>
+    </article>
+  </main>
+
+  <dialog class="visor-tapa" id="visor-tapa" aria-label="Portada ampliada">
+    <div class="visor-controles">
+      <button type="button" id="zoom-menos" aria-label="Alejar" disabled>−</button>
+      <output id="zoom-nivel" aria-label="Nivel de zoom">100%</output>
+      <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
+      <button type="button" id="zoom-cerrar" aria-label="Cerrar portada" autofocus>×</button>
+    </div>
+    <div class="visor-imagen" id="visor-imagen" tabindex="0" role="region" aria-label="Portada con zoom">
+      <img id="tapa-ampliada" alt="" draggable="false">
+    </div>
+  </dialog>
+
+  <section class="del-mes" aria-labelledby="titulo-mes">
+    <h2 id="titulo-mes"></h2>
+    <div class="miniaturas" id="miniaturas"></div>
+  </section>
+
+  <noscript>Este sitio necesita JavaScript para mostrar los discos.</noscript>
+
+  <script src="js/discos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
