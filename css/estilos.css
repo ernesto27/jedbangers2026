@@ -255,6 +255,10 @@ body:has(.visor-tapa[open]) { overflow: hidden; }
 .miniatura:hover img { box-shadow: 0 0 0 2px var(--acento); }
 .miniatura[aria-current="true"] img { box-shadow: 0 0 0 4px var(--tinta); }
 
+@media (pointer: coarse) {
+  html { touch-action: pan-x pan-y; }
+}
+
 @media (max-width: 600px) {
   body { gap: 20px; padding-top: 16px; }
   .marca { gap: 14px; }
